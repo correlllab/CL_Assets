@@ -1,7 +1,7 @@
 # CL_Assets
 A directory of assets H12 assets for the correll lab
 
-## `robots/h1_2/` — the H1-2's joint position limits
+## `robots/h1_2/` — the H1-2's joint position limits and joint dynamics
 
 - `joint_limits.yaml` — the single source of the H1-2's joint position limits. For each of
   the 27 body joints it holds:
@@ -19,6 +19,17 @@ A directory of assets H12 assets for the correll lab
   from the table. Edit the table, run the script and commit both together.
 - The Isaac USDs in `isaac_assets/` keep Unitree's limits: the Locomanipulation_game
   training sets its joint limits from `joint_limits.yaml` when it loads the robot.
+- `joint_dynamics.yaml` — the H1-2's joint dynamics as GolemSysID measured them (motors-off
+  coast-downs and a powered fit; its header has the method, sources and the conflicts between
+  published armatures): per joint, the armature, damping and friction with their 5-95 % ranges,
+  sources and confidence, and the coast-down's deceleration (`coast_fit`: A rad/s², B 1/s).
+- `mujoco_joint_dynamics.yaml` — how the MJCFs take that table: the rule (armature as given;
+  damping max(0, B)·I and friction A·I on `h1_2_magpie.xml`'s own inertia, so a joint decelerates
+  as on the robot) and the overrides, each with its reason (the hip rolls keep damping 10 until
+  `golem_robocasa`'s hip-roll drive is refitted).
+- `apply_joint_dynamics.py` — writes armature, damping and frictionloss on the 27 body joints of
+  both `mujoco_assets/h1_2_*.xml`, then reruns `robosuite_assets/build_assets.py`; `--check`
+  fails on any file that differs. Needs mujoco. Edit a table, run the script and commit both.
 
 ## `mujoco_assets/battery/` — battery workcell (RoboCasa sim `--task Battery`)
 

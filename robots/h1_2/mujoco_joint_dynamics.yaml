@@ -1,0 +1,39 @@
+# How the H1-2's MuJoCo models take the measured joint dynamics (joint_dynamics.yaml, kept as
+# GolemSysID wrote it). apply_joint_dynamics.py writes armature, damping and frictionloss on each of
+# the 27 body joints of mujoco_assets/h1_2_magpie.xml and h1_2_handless.xml, and
+# robosuite_assets/build_assets.py carries them into robosuite_assets/robots/h1_2/robot.xml.
+#
+# The coast-downs measured decelerations, not torques (coast_fit: A rad/s^2, B 1/s), so a model
+# decelerates like the robot with its own inertia about each joint, I_plant:
+#   armature      the table's armature value (kg m^2)
+#   damping       max(0, B) * I_plant (N m s/rad)
+#   frictionloss  A * I_plant where the table's frictionloss is measured (its source starts with
+#                 "measured"), else the table's value (N m)
+# I_plant is h1_2_magpie.xml's joint-space inertia at q = 0 (the mass matrix's diagonal, with the
+# armature above): the whole robot, the Magpie grippers included. The same values go into all three
+# MJCFs (h1_2_handless.xml has no grippers, and nothing in GOLEM loads it).
+# The overrides below replace a joint's derived value, each for the reason it gives.
+
+overrides:
+  left_shoulder_pitch_joint:
+    damping: 0.3
+    why: one value for both sides; the right side's B (5.51) is inflated by gravity during its coasts
+  right_shoulder_pitch_joint:
+    damping: 0.3
+    why: the right side's B (5.51) is inflated by gravity during its coasts; the left's 0.15-0.4 range
+  left_hip_yaw_joint:
+    frictionloss: 0.8
+    why: one value for both sides, inside where the two sides' coast fits overlap (left 0.99 [0.60, 2.80],
+      right 0.30 [0.16, 0.93]). The real limp hip yaw rests mid-range for minutes on the gantry, a torso
+      swing included (golem_sys_id's zero-torque bags), and in the sim 0.8 holds a limp leg there through
+      the band's lift and golem_upper_ik's start-up arm moves, where 0.3 lets it swing onto its stop.
+  right_hip_yaw_joint:
+    frictionloss: 0.8
+    why: as left_hip_yaw_joint
+  left_hip_roll_joint:
+    damping: 10.0
+    why: golem_robocasa/h12_drive.py's hip-roll series drive (J 0.08, k 2000, c 10) was fitted with the
+      link at damping 10; it stays until the drive is refitted on these dynamics
+  right_hip_roll_joint:
+    damping: 10.0
+    why: as left_hip_roll_joint
