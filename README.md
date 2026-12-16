@@ -1,6 +1,25 @@
 # CL_Assets
 A directory of assets H12 assets for the correll lab
 
+## `robots/h1_2/` — the H1-2's joint position limits
+
+- `joint_limits.yaml` — the single source of the H1-2's joint position limits. For each of
+  the 27 body joints it holds:
+  - the hard stops measured on the robot, as `rt/lowstate` reports them, per side;
+  - each stop's uncertainty;
+  - the e-stop and target-clip offsets every consumer applies (1° and 2° inside the stop,
+    0.02 rad more on the ankles).
+
+  The file header covers the method, the right ankle's encoder residual (not folded in) and
+  the ankle linkage coupling.
+- `apply_joint_limits.py` — writes those stops into the `<limit lower upper>` of every
+  H1-2 URDF in `ros_assets/` and the joint `range` of both `mujoco_assets/h1_2_*.xml`,
+  then reruns `robosuite_assets/build_assets.py`. It leaves velocity, effort and
+  everything else alone. `--check` writes nothing and fails on any file that differs
+  from the table. Edit the table, run the script and commit both together.
+- The Isaac USDs in `isaac_assets/` keep Unitree's limits: the Locomanipulation_game
+  training sets its joint limits from `joint_limits.yaml` when it loads the robot.
+
 ## `mujoco_assets/battery/` — battery workcell (RoboCasa sim `--task Battery`)
 
 - `battery_cell.xml` — the arena: ARPA cell, battery pack, a row of 36

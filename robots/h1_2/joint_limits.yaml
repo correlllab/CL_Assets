@@ -1,0 +1,214 @@
+# The H1-2's joint position limits: the measured hard stops, and the e-stop and target-clip
+# offsets every consumer applies to them. The single source of the H1-2's position limits:
+# apply_joint_limits.py writes the stops into every H1-2 URDF and MJCF of this repo, and
+# GOLEM (golem_safety, golem_upper_ik, lmg_deploy, golem_lowerbody_rl) and the
+# Locomanipulation_game training read or check against this file.
+#
+# Units: rad, the joint angle as rt/lowstate reports it (PR ankle mode, mode_pr 0).
+# A consumer's e-stop range is [stop.lower + estop_offset, stop.upper - estop_offset]; its
+# target clip is [stop.lower + target_clip_offset, stop.upper - target_clip_offset]. Left and
+# right are measured and used per side, not mirrored.
+#
+# Velocity and effort limits are not identified here; the URDFs keep Unitree's.
+# The Isaac USDs (isaac_assets/) keep their old joint limits: Locomanipulation_game overrides
+# them from this file when it loads the robot, and CL_isaaclab_sim does not read this file.
+
+robot: h1_2
+date_measured: '2026-12-15'
+method: 'Every body motor off (golem_sys_id h12_zero_motors, motor_mode 0), robot on its gantry, each
+  joint pushed by hand to both hard stops; /lowstate at 500 Hz. measured_stop is the extreme over the
+  runs listed in source (whole-body runs joint_limits_test and joint_limits_test_2; ankles also ankle_limits_test).
+  Bags: GOLEM main, core_ws/src/golem_sys_id/bags/ (PRs #99-#101).'
+uncertainty_meaning: 'rad. 0.015: the stop was held >= 0.1 s and reached within 0.02 rad in at least two
+  runs. 0.03: touched briefly or reached in one run only. A hand-pushed stop is at most this far INSIDE
+  the true stop (a stop is never overshot), so a measured_stop errs toward narrow.'
+offsets:
+  estop: 1 deg (0.017453) inside the stop; the ankles 1 deg + 0.02 (0.037453), for the ankle linkage coupling
+    below
+  target_clip: 2 deg (0.034907) inside the stop; the ankles 2 deg + 0.02 (0.054907), so every clip lies
+    1 deg inside its e-stop
+calibration:
+  right_ankle_pitch_joint_encoder_residual:
+    value: 0.021
+    units: rad, reported minus true (the right reads higher than the left)
+    evidence: 'ankle_limits_test, foot square: right pitch stops -0.871 / +0.560 against left -0.893 /
+      +0.541, the same +0.021 (+-0.002) at both ends; golem_sys_id ankle_limits'
+    holds_with: 'motor controller zero offsets set 2026-11-24 in the Unitree app: motor 10 (right_ankle_pitch)
+      -3.4, motor 11 (right_ankle_roll) 4.7. Re-zeroing invalidates it.'
+    not_folded_in: The limits below are as /lowstate reports them, the residual included, the same in
+      training and deployment. A change that corrects the residual (q_true = q_reported - 0.021) must
+      subtract 0.021 from both right_ankle_pitch_joint stops here in the same commit.
+  right_ankle_roll: 'no residual: roll stops mirror the left within 0.002 rad'
+ankle_linkage_coupling: 'Pitch and roll are driven through a two-motor linkage, so the pitch stop depends
+  on roll. ankle_limits_test: the right pitch upper stop is +0.592 at roll -0.27 and +0.516 at roll +0.27;
+  the left is flat. The measured_stop values are the outer envelope over all roll; at large |roll| the
+  true pitch stop is up to ~0.04 rad tighter. A box (independent pitch, roll) limit is an approximation;
+  the extra 0.02 rad on the ankle estop is for this.'
+not_identified: velocity and effort limits (unchanged, all sources agree), PD, armature, friction, inertia,
+  hip-roll drive, delays
+
+# Per joint, in Unitree motor order (slot = the LowCmd/LowState motor index): each end's
+# measured stop, its uncertainty (rad; see uncertainty_meaning) and the run it came from.
+joints:
+  left_hip_yaw_joint:
+    slot: 0
+    estop_offset: 0.017453
+    target_clip_offset: 0.034907
+    lower: {stop: -0.4811, uncertainty: 0.015, source: joint_limits_test}
+    upper: {stop: 0.5321, uncertainty: 0.015, source: joint_limits_test_2}
+  left_hip_pitch_joint:
+    slot: 1
+    estop_offset: 0.017453
+    target_clip_offset: 0.034907
+    lower: {stop: -3.1498, uncertainty: 0.015, source: joint_limits_test_2}
+    upper: {stop: 2.5401, uncertainty: 0.015, source: joint_limits_test_2}
+  left_hip_roll_joint:
+    slot: 2
+    estop_offset: 0.017453
+    target_clip_offset: 0.034907
+    lower: {stop: -0.4193, uncertainty: 0.03, source: joint_limits_test_2}
+    upper: {stop: 3.1744, uncertainty: 0.03, source: joint_limits_test}
+  left_knee_joint:
+    slot: 3
+    estop_offset: 0.017453
+    target_clip_offset: 0.034907
+    lower: {stop: -0.1374, uncertainty: 0.015, source: joint_limits_test}
+    upper: {stop: 2.0852, uncertainty: 0.015, source: joint_limits_test}
+  left_ankle_pitch_joint:
+    slot: 4
+    estop_offset: 0.037453
+    target_clip_offset: 0.054907
+    lower: {stop: -0.8954, uncertainty: 0.015, source: joint_limits_test_2}
+    upper: {stop: 0.5483, uncertainty: 0.03, source: joint_limits_test_2}
+  left_ankle_roll_joint:
+    slot: 5
+    estop_offset: 0.037453
+    target_clip_offset: 0.054907
+    lower: {stop: -0.3113, uncertainty: 0.03, source: ankle_limits_test}
+    upper: {stop: 0.296, uncertainty: 0.03, source: joint_limits_test_2}
+  right_hip_yaw_joint:
+    slot: 6
+    estop_offset: 0.017453
+    target_clip_offset: 0.034907
+    lower: {stop: -0.5295, uncertainty: 0.015, source: joint_limits_test_2}
+    upper: {stop: 0.4792, uncertainty: 0.015, source: joint_limits_test_2}
+  right_hip_pitch_joint:
+    slot: 7
+    estop_offset: 0.017453
+    target_clip_offset: 0.034907
+    lower: {stop: -3.1465, uncertainty: 0.015, source: joint_limits_test}
+    upper: {stop: 2.5464, uncertainty: 0.015, source: joint_limits_test_2}
+  right_hip_roll_joint:
+    slot: 8
+    estop_offset: 0.017453
+    target_clip_offset: 0.034907
+    lower: {stop: -3.1564, uncertainty: 0.015, source: joint_limits_test}
+    upper: {stop: 0.4468, uncertainty: 0.015, source: joint_limits_test_2}
+  right_knee_joint:
+    slot: 9
+    estop_offset: 0.017453
+    target_clip_offset: 0.034907
+    lower: {stop: -0.1377, uncertainty: 0.03, source: joint_limits_test}
+    upper: {stop: 2.1026, uncertainty: 0.03, source: joint_limits_test_2}
+  right_ankle_pitch_joint:
+    slot: 10
+    estop_offset: 0.037453
+    target_clip_offset: 0.054907
+    lower: {stop: -0.8843, uncertainty: 0.03, source: joint_limits_test_2}
+    upper: {stop: 0.5956, uncertainty: 0.03, source: joint_limits_test_2}
+  right_ankle_roll_joint:
+    slot: 11
+    estop_offset: 0.037453
+    target_clip_offset: 0.054907
+    lower: {stop: -0.2882, uncertainty: 0.015, source: joint_limits_test}
+    upper: {stop: 0.3249, uncertainty: 0.03, source: joint_limits_test_2}
+  torso_joint:
+    slot: 12
+    estop_offset: 0.017453
+    target_clip_offset: 0.034907
+    lower: {stop: -2.363, uncertainty: 0.03, source: joint_limits_test}
+    upper: {stop: 2.3634, uncertainty: 0.03, source: joint_limits_test}
+  left_shoulder_pitch_joint:
+    slot: 13
+    estop_offset: 0.017453
+    target_clip_offset: 0.034907
+    lower: {stop: -3.1444, uncertainty: 0.015, source: joint_limits_test}
+    upper: {stop: 1.5824, uncertainty: 0.015, source: joint_limits_test_2}
+  left_shoulder_roll_joint:
+    slot: 14
+    estop_offset: 0.017453
+    target_clip_offset: 0.034907
+    lower: {stop: -0.2037, uncertainty: 0.015, source: joint_limits_test}
+    upper: {stop: 3.4074, uncertainty: 0.015, source: joint_limits_test_2}
+  left_shoulder_yaw_joint:
+    slot: 15
+    estop_offset: 0.017453
+    target_clip_offset: 0.034907
+    lower: {stop: -2.6575, uncertainty: 0.015, source: joint_limits_test_2}
+    upper: {stop: 3.0439, uncertainty: 0.015, source: joint_limits_test}
+  left_elbow_joint:
+    slot: 16
+    estop_offset: 0.017453
+    target_clip_offset: 0.034907
+    lower: {stop: -0.965, uncertainty: 0.015, source: joint_limits_test_2}
+    upper: {stop: 3.1471, uncertainty: 0.015, source: joint_limits_test_2}
+  left_wrist_roll_joint:
+    slot: 17
+    estop_offset: 0.017453
+    target_clip_offset: 0.034907
+    lower: {stop: -3.0334, uncertainty: 0.015, source: joint_limits_test_2}
+    upper: {stop: 2.7809, uncertainty: 0.015, source: joint_limits_test}
+  left_wrist_pitch_joint:
+    slot: 18
+    estop_offset: 0.017453
+    target_clip_offset: 0.034907
+    lower: {stop: -0.4908, uncertainty: 0.015, source: joint_limits_test_2}
+    upper: {stop: 0.4882, uncertainty: 0.015, source: joint_limits_test}
+  left_wrist_yaw_joint:
+    slot: 19
+    estop_offset: 0.017453
+    target_clip_offset: 0.034907
+    lower: {stop: -1.228, uncertainty: 0.03, source: joint_limits_test}
+    upper: {stop: 1.2299, uncertainty: 0.03, source: joint_limits_test_2}
+  right_shoulder_pitch_joint:
+    slot: 20
+    estop_offset: 0.017453
+    target_clip_offset: 0.034907
+    lower: {stop: -3.1597, uncertainty: 0.015, source: joint_limits_test_2}
+    upper: {stop: 1.5638, uncertainty: 0.015, source: joint_limits_test}
+  right_shoulder_roll_joint:
+    slot: 21
+    estop_offset: 0.017453
+    target_clip_offset: 0.034907
+    lower: {stop: -3.4056, uncertainty: 0.015, source: joint_limits_test_2}
+    upper: {stop: 0.2177, uncertainty: 0.015, source: joint_limits_test_2}
+  right_shoulder_yaw_joint:
+    slot: 22
+    estop_offset: 0.017453
+    target_clip_offset: 0.034907
+    lower: {stop: -3.0395, uncertainty: 0.015, source: joint_limits_test_2}
+    upper: {stop: 2.6581, uncertainty: 0.015, source: joint_limits_test}
+  right_elbow_joint:
+    slot: 23
+    estop_offset: 0.017453
+    target_clip_offset: 0.034907
+    lower: {stop: -0.9856, uncertainty: 0.015, source: joint_limits_test_2}
+    upper: {stop: 3.1372, uncertainty: 0.015, source: joint_limits_test_2}
+  right_wrist_roll_joint:
+    slot: 24
+    estop_offset: 0.017453
+    target_clip_offset: 0.034907
+    lower: {stop: -2.7842, uncertainty: 0.015, source: joint_limits_test}
+    upper: {stop: 3.015, uncertainty: 0.015, source: joint_limits_test_2}
+  right_wrist_pitch_joint:
+    slot: 25
+    estop_offset: 0.017453
+    target_clip_offset: 0.034907
+    lower: {stop: -0.4605, uncertainty: 0.015, source: joint_limits_test_2}
+    upper: {stop: 0.497, uncertainty: 0.015, source: joint_limits_test}
+  right_wrist_yaw_joint:
+    slot: 26
+    estop_offset: 0.017453
+    target_clip_offset: 0.034907
+    lower: {stop: -1.2152, uncertainty: 0.015, source: joint_limits_test_2}
+    upper: {stop: 1.2773, uncertainty: 0.03, source: joint_limits_test}
