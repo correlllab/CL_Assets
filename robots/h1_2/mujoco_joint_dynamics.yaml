@@ -30,10 +30,3 @@ overrides:
   right_hip_yaw_joint:
     frictionloss: 0.8
     why: as left_hip_yaw_joint
-  left_hip_roll_joint:
-    damping: 10.0
-    why: golem_robocasa/h12_drive.py's hip-roll series drive (J 0.08, k 2000, c 10) was fitted with the
-      link at damping 10; it stays until the drive is refitted on these dynamics
-  right_hip_roll_joint:
-    damping: 10.0
-    why: as left_hip_roll_joint

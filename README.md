@@ -25,8 +25,7 @@ A directory of assets H12 assets for the correll lab
   sources and confidence, and the coast-down's deceleration (`coast_fit`: A rad/s², B 1/s).
 - `mujoco_joint_dynamics.yaml` — how the MJCFs take that table: the rule (armature as given;
   damping max(0, B)·I and friction A·I on `h1_2_magpie.xml`'s own inertia, so a joint decelerates
-  as on the robot) and the overrides, each with its reason (the hip rolls keep damping 10 until
-  `golem_robocasa`'s hip-roll drive is refitted).
+  as on the robot) and the overrides, each with its reason.
 - `apply_joint_dynamics.py` — writes armature, damping and frictionloss on the 27 body joints of
   both `mujoco_assets/h1_2_*.xml`, then reruns `robosuite_assets/build_assets.py`; `--check`
   fails on any file that differs. Needs mujoco. Edit a table, run the script and commit both.
