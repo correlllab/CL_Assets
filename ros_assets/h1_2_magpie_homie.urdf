@@ -56,7 +56,7 @@
     <parent link="pelvis"/>
     <child link="left_hip_yaw_link"/>
     <axis xyz="0 0 1"/>
-    <limit lower="-0.43" upper="0.43" effort="200" velocity="23"/>
+    <limit lower="-0.4811" upper="0.5321" effort="200" velocity="23"/>
   </joint>
   <link name="left_hip_pitch_link">
     <inertial>
@@ -85,7 +85,7 @@
     <parent link="left_hip_yaw_link"/>
     <child link="left_hip_pitch_link"/>
     <axis xyz="0 1 0"/>
-    <limit lower="-3.14" upper="2.5" effort="200" velocity="23"/>
+    <limit lower="-3.1498" upper="2.5401" effort="200" velocity="23"/>
   </joint>
   <link name="left_hip_roll_link">
     <inertial>
@@ -114,7 +114,7 @@
     <parent link="left_hip_pitch_link"/>
     <child link="left_hip_roll_link"/>
     <axis xyz="1 0 0"/>
-    <limit lower="-0.43" upper="3.14" effort="200" velocity="23"/>
+    <limit lower="-0.4193" upper="3.1744" effort="200" velocity="23"/>
   </joint>
   <link name="left_knee_link">
     <inertial>
@@ -143,7 +143,7 @@
     <parent link="left_hip_roll_link"/>
     <child link="left_knee_link"/>
     <axis xyz="0 1 0"/>
-    <limit lower="-0.12" upper="2.19" effort="300" velocity="14"/>
+    <limit lower="-0.1374" upper="2.0852" effort="300" velocity="14"/>
   </joint>
   <link name="left_ankle_pitch_link">
     <inertial>
@@ -166,7 +166,7 @@
     <parent link="left_knee_link"/>
     <child link="left_ankle_pitch_link"/>
     <axis xyz="0 1 0"/>
-    <limit lower="-0.897334" upper="0.523598" effort="60" velocity="9"/>
+    <limit lower="-0.8954" upper="0.5483" effort="60" velocity="9"/>
   </joint>
   <link name="left_ankle_roll_link">
     <inertial>
@@ -195,7 +195,7 @@
     <parent link="left_ankle_pitch_link"/>
     <child link="left_ankle_roll_link"/>
     <axis xyz="1 0 0"/>
-    <limit lower="-0.261799" upper="0.261799" effort="40" velocity="9"/>
+    <limit lower="-0.3113" upper="0.296" effort="40" velocity="9"/>
   </joint>
 
   <!-- R Leg -->
@@ -220,7 +220,7 @@
     <parent link="pelvis"/>
     <child link="right_hip_yaw_link"/>
     <axis xyz="0 0 1"/>
-    <limit lower="-0.43" upper="0.43" effort="200" velocity="23"/>
+    <limit lower="-0.5295" upper="0.4792" effort="200" velocity="23"/>
   </joint>
   <link name="right_hip_pitch_link">
     <inertial>
@@ -249,7 +249,7 @@
     <parent link="right_hip_yaw_link"/>
     <child link="right_hip_pitch_link"/>
     <axis xyz="0 1 0"/>
-    <limit lower="-3.14" upper="2.5" effort="200" velocity="23"/>
+    <limit lower="-3.1465" upper="2.5464" effort="200" velocity="23"/>
   </joint>
   <link name="right_hip_roll_link">
     <inertial>
@@ -278,7 +278,7 @@
     <parent link="right_hip_pitch_link"/>
     <child link="right_hip_roll_link"/>
     <axis xyz="1 0 0"/>
-    <limit lower="-3.14" upper="0.43" effort="200" velocity="23"/>
+    <limit lower="-3.1564" upper="0.4468" effort="200" velocity="23"/>
   </joint>
   <link name="right_knee_link">
     <inertial>
@@ -307,7 +307,7 @@
     <parent link="right_hip_roll_link"/>
     <child link="right_knee_link"/>
     <axis xyz="0 1 0"/>
-    <limit lower="-0.12" upper="2.19" effort="300" velocity="14"/>
+    <limit lower="-0.1377" upper="2.1026" effort="300" velocity="14"/>
   </joint>
   <link name="right_ankle_pitch_link">
     <inertial>
@@ -330,7 +330,7 @@
     <parent link="right_knee_link"/>
     <child link="right_ankle_pitch_link"/>
     <axis xyz="0 1 0"/>
-    <limit lower="-0.897334" upper="0.523598" effort="60" velocity="9"/>
+    <limit lower="-0.8843" upper="0.5956" effort="60" velocity="9"/>
   </joint>
   <link name="right_ankle_roll_link">
     <inertial>
@@ -359,7 +359,7 @@
     <parent link="right_ankle_pitch_link"/>
     <child link="right_ankle_roll_link"/>
     <axis xyz="1 0 0"/>
-    <limit lower="-0.261799" upper="0.261799" effort="40" velocity="9"/>
+    <limit lower="-0.2882" upper="0.3249" effort="40" velocity="9"/>
   </joint>
 
   <!-- Torso -->
@@ -390,7 +390,7 @@
     <parent link="pelvis"/>
     <child link="torso_link"/>
     <axis xyz="0 0 1"/>
-    <limit lower="-2.35" upper="2.35" effort="200" velocity="23"/>
+    <limit lower="-2.363" upper="2.3634" effort="200" velocity="23"/>
   </joint>
 
   <!-- L arm -->
@@ -421,7 +421,7 @@
     <parent link="torso_link"/>
     <child link="left_shoulder_pitch_link"/>
     <axis xyz="0 1 0"/>
-    <limit lower="-3.14" upper="1.57" effort="40" velocity="9"/>
+    <limit lower="-3.1444" upper="1.5824" effort="40" velocity="9"/>
   </joint>
   <link name="left_shoulder_roll_link">
     <inertial>
@@ -450,7 +450,7 @@
     <parent link="left_shoulder_pitch_link"/>
     <child link="left_shoulder_roll_link"/>
     <axis xyz="1 0 0"/>
-    <limit lower="-0.19" upper="3.4" effort="40" velocity="9"/>
+    <limit lower="-0.2037" upper="3.4074" effort="40" velocity="9"/>
   </joint>
   <link name="left_shoulder_yaw_link">
     <inertial>
@@ -479,7 +479,7 @@
     <parent link="left_shoulder_roll_link"/>
     <child link="left_shoulder_yaw_link"/>
     <axis xyz="0 0 1"/>
-    <limit lower="-2.66" upper="3.01" effort="18" velocity="20"/>
+    <limit lower="-2.6575" upper="3.0439" effort="18" velocity="20"/>
   </joint>
   <link name="left_elbow_link">
     <inertial>
@@ -508,7 +508,7 @@
     <parent link="left_shoulder_yaw_link"/>
     <child link="left_elbow_link"/>
     <axis xyz="0 1 0"/>
-    <limit lower="-0.95" upper="3.18" effort="18" velocity="20"/>
+    <limit lower="-0.965" upper="3.1471" effort="18" velocity="20"/>
   </joint>
 
   <link name="left_wrist_roll_link">
@@ -537,7 +537,7 @@
     <parent link="left_elbow_link"/>
     <child link="left_wrist_roll_link"/>
     <axis xyz="1 0 0"/>
-    <limit lower="-3.01" upper="2.75" effort="19" velocity="31.4"/>
+    <limit lower="-3.0334" upper="2.7809" effort="19" velocity="31.4"/>
   </joint>
 
   <link name="left_wrist_pitch_link">
@@ -566,7 +566,7 @@
     <parent link="left_wrist_roll_link"/>
     <child link="left_wrist_pitch_link"/>
     <axis xyz="0 1 0"/>
-    <limit lower="-0.4625" upper="0.4625" effort="19" velocity="31.4"/>
+    <limit lower="-0.4908" upper="0.4882" effort="19" velocity="31.4"/>
   </joint>
   <link name="left_wrist_yaw_link">
     <inertial>
@@ -608,7 +608,7 @@
     <parent link="left_wrist_pitch_link"/>
     <child link="left_wrist_yaw_link"/>
     <axis xyz="0 0 1"/>
-    <limit lower="-1.27" upper="1.27" effort="19" velocity="31.4"/>
+    <limit lower="-1.228" upper="1.2299" effort="19" velocity="31.4"/>
   </joint>
 
   <!-- R arm -->
@@ -639,7 +639,7 @@
     <parent link="torso_link"/>
     <child link="right_shoulder_pitch_link"/>
     <axis xyz="0 1 0"/>
-    <limit lower="-3.14" upper="1.57" effort="40" velocity="9"/>
+    <limit lower="-3.1597" upper="1.5638" effort="40" velocity="9"/>
   </joint>
   <link name="right_shoulder_roll_link">
     <inertial>
@@ -668,7 +668,7 @@
     <parent link="right_shoulder_pitch_link"/>
     <child link="right_shoulder_roll_link"/>
     <axis xyz="1 0 0"/>
-    <limit lower="-3.4" upper="0.19" effort="40" velocity="9"/>
+    <limit lower="-3.4056" upper="0.2177" effort="40" velocity="9"/>
   </joint>
   <link name="right_shoulder_yaw_link">
     <inertial>
@@ -698,7 +698,7 @@
     <parent link="right_shoulder_roll_link"/>
     <child link="right_shoulder_yaw_link"/>
     <axis xyz="0 0 1"/>
-    <limit lower="-3.01" upper="2.66" effort="18" velocity="20"/>
+    <limit lower="-3.0395" upper="2.6581" effort="18" velocity="20"/>
   </joint>
   <link name="right_elbow_link">
     <inertial>
@@ -727,7 +727,7 @@
     <parent link="right_shoulder_yaw_link"/>
     <child link="right_elbow_link"/>
     <axis xyz="0 1 0"/>
-    <limit lower="-0.95" upper="3.18" effort="18" velocity="20"/>
+    <limit lower="-0.9856" upper="3.1372" effort="18" velocity="20"/>
   </joint>
 
   <link name="right_wrist_roll_link">
@@ -756,7 +756,7 @@
     <parent link="right_elbow_link"/>
     <child link="right_wrist_roll_link"/>
     <axis xyz="1 0 0"/>
-    <limit lower="-2.75" upper="3.01" effort="19" velocity="31.4"/>
+    <limit lower="-2.7842" upper="3.015" effort="19" velocity="31.4"/>
   </joint>
 
   <link name="right_wrist_pitch_link">
@@ -785,7 +785,7 @@
     <parent link="right_wrist_roll_link"/>
     <child link="right_wrist_pitch_link"/>
     <axis xyz="0 1 0"/>
-    <limit lower="-0.4625" upper="0.4625" effort="19" velocity="31.4"/>
+    <limit lower="-0.4605" upper="0.497" effort="19" velocity="31.4"/>
   </joint>
   <link name="right_wrist_yaw_link">
     <inertial>
@@ -827,7 +827,7 @@
     <parent link="right_wrist_pitch_link"/>
     <child link="right_wrist_yaw_link"/>
     <axis xyz="0 0 1"/>
-    <limit lower="-1.27" upper="1.27" effort="19" velocity="31.4"/>
+    <limit lower="-1.2152" upper="1.2773" effort="19" velocity="31.4"/>
   </joint>
 
   <!-- LOGO -->
