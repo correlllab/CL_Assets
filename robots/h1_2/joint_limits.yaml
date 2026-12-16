@@ -44,8 +44,8 @@ ankle_linkage_coupling: 'Pitch and roll are driven through a two-motor linkage, 
   the left is flat. The measured_stop values are the outer envelope over all roll; at large |roll| the
   true pitch stop is up to ~0.04 rad tighter. A box (independent pitch, roll) limit is an approximation;
   the extra 0.02 rad on the ankle estop is for this.'
-not_identified: velocity and effort limits (unchanged, all sources agree), PD, armature, friction, inertia,
-  hip-roll drive, delays
+not_identified: velocity and effort limits (unchanged, all sources agree), PD, inertia, hip-roll drive, delays.
+  Armature, damping and friction are in joint_dynamics.yaml
 
 # Per joint, in Unitree motor order (slot = the LowCmd/LowState motor index): each end's
 # measured stop, its uncertainty (rad; see uncertainty_meaning) and the run it came from.
