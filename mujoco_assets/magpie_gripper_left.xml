@@ -1,23 +1,23 @@
 <!-- Left-side namespaced Magpie gripper body hierarchy for bimanual include use -->
-<body name="leftg_mount" gravcomp="1">
+<body name="leftg_mount" gravcomp="0">
   <geom type="mesh" class="visual" mesh="magpie_mount" xyaxes="0 -1 0 1 0 0"/>
   <geom type="mesh" class="collision" mesh="magpie_mount" xyaxes="0 -1 0 1 0 0"/>
   <!-- Eye-in-hand RGBD camera: on the gripper's central axis, looking straight
        down it (mount +z, the approach/grasp direction). -->
   <camera name="leftg_hand_cam" pos="0 0 0.045" xyaxes="-1 0 0 0 1 0" fovy="58"/>
   <site name="leftg_hand_cam_site" pos="0 0 0.045" size="0.01" rgba="0 1 0 1"/>
-  <body name="leftg_base_bot" gravcomp="1">
+  <body name="leftg_base_bot" gravcomp="0">
     <geom type="mesh" class="visual" mesh="magpie_base_bot" xyaxes="0 -1 0 1 0 0"/>
     <geom type="mesh" class="collision" mesh="magpie_base_bot" xyaxes="0 -1 0 1 0 0"/>
-    <body name="leftg_base_top" gravcomp="1">
+    <body name="leftg_base_top" gravcomp="0">
       <geom type="mesh" class="visual" mesh="magpie_base_top" xyaxes="0 -1 0 1 0 0"/>
       <geom type="mesh" class="collision" mesh="magpie_base_top" xyaxes="0 -1 0 1 0 0"/>
 
-      <body name="leftg_left_crank" gravcomp="1" pos="0.00175 0.038 0.069">
+      <body name="leftg_left_crank" gravcomp="0" pos="0.00175 0.038 0.069">
         <joint name="leftg_left_hinge_1" pos="0 0 0" axis="1 0 0" range="-0.035 2.05"/>
         <geom type="mesh" class="visual" mesh="magpie_left_crank" pos="-0.00175 -0.038 -0.069" xyaxes="0 -1 0 1 0 0"/>
         <geom type="mesh" class="collision" mesh="magpie_left_crank" pos="-0.00175 -0.038 -0.069" xyaxes="0 -1 0 1 0 0"/>
-        <body name="leftg_left_finger_combined" gravcomp="1" pos="-0.0085 0.039824 0.020953">
+        <body name="leftg_left_finger_combined" gravcomp="0" pos="-0.0085 0.039824 0.020953">
           <joint name="leftg_left_hinge_2" pos="0 0 0" axis="1 0 0"/>
           <geom type="mesh" class="visual" mesh="magpie_left_finger" pos="0.00675 -0.077824 -0.089953" xyaxes="0 -1 0 1 0 0"/>
           <geom type="mesh" class="collision" mesh="magpie_left_finger" pos="0.00675 -0.077824 -0.089953" xyaxes="0 -1 0 1 0 0"/>
@@ -28,7 +28,7 @@
           <site name="leftg_touch_left" type="box" pos="0.003 -0.02227 0.0413" size="0.008 0.0016 0.04" rgba="1 0 0 0.5" group="4"/>
           <site name="leftg_tip_left" type="box" pos="0.003 -0.02027 0.0763" size="0.008 0.0026 0.005" rgba="1 0 0 0.5" group="4"/>
 
-          <body name="leftg_left_rocker" gravcomp="1" pos="0 0.022 -0.003999">
+          <body name="leftg_left_rocker" gravcomp="0" pos="0 0.022 -0.003999">
             <joint name="leftg_left_hinge_3" pos="0 0 0" axis="1 0 0"/>
             <geom type="mesh" class="visual" mesh="magpie_left_rocker" pos="0.00675 -0.099824 -0.085954" xyaxes="0 -1 0 1 0 0"/>
             <geom type="mesh" class="collision" mesh="magpie_left_rocker" pos="0.00675 -0.099824 -0.085954" xyaxes="0 -1 0 1 0 0"/>
@@ -36,11 +36,11 @@
         </body>
       </body>
 
-      <body name="leftg_right_crank" gravcomp="1" pos="0.00175 -0.038 0.069">
+      <body name="leftg_right_crank" gravcomp="0" pos="0.00175 -0.038 0.069">
         <joint name="leftg_right_hinge_1" pos="0 0 0" axis="1 0 0" range="-2.05 0.035"/>
         <geom type="mesh" class="visual" mesh="magpie_right_crank" pos="-0.00175 0.038 -0.069" xyaxes="0 -1 0 1 0 0"/>
         <geom type="mesh" class="collision" mesh="magpie_right_crank" pos="-0.00175 0.038 -0.069" xyaxes="0 -1 0 1 0 0"/>
-        <body name="leftg_right_finger_combined" gravcomp="1" pos="-0.0085 -0.039824 0.020953">
+        <body name="leftg_right_finger_combined" gravcomp="0" pos="-0.0085 -0.039824 0.020953">
           <joint name="leftg_right_hinge_2" pos="0 0 0" axis="1 0 0"/>
           <geom type="mesh" class="visual" mesh="magpie_right_finger" pos="0.00675 0.077824 -0.089953" xyaxes="0 -1 0 1 0 0"/>
           <geom type="mesh" class="collision" mesh="magpie_right_finger" pos="0.00675 0.077824 -0.089953" xyaxes="0 -1 0 1 0 0"/>
@@ -51,7 +51,7 @@
           <site name="leftg_touch_right" type="box" pos="0.003 0.02227 0.0413" size="0.008 0.0016 0.04" rgba="0 1 0 0.5" group="4"/>
           <site name="leftg_tip_right" type="box" pos="0.003 0.02027 0.0763" size="0.008 0.0026 0.005" rgba="0 1 0 0.5" group="4"/>
 
-          <body name="leftg_right_rocker" gravcomp="1" pos="0 -0.022 -0.003999">
+          <body name="leftg_right_rocker" gravcomp="0" pos="0 -0.022 -0.003999">
             <joint name="leftg_right_hinge_3" pos="0 0 0" axis="1 0 0"/>
             <geom type="mesh" class="visual" mesh="magpie_right_rocker" pos="0.00675 0.099824 -0.085954" xyaxes="0 -1 0 1 0 0"/>
             <geom type="mesh" class="collision" mesh="magpie_right_rocker" pos="0.00675 0.099824 -0.085954" xyaxes="0 -1 0 1 0 0"/>
