@@ -159,14 +159,14 @@ def build_robot():
     mj = ET.Element("mujoco", {"model": "h1_2"})
     ET.SubElement(mj, "compiler", {"angle": "radian", "autolimits": "true"})
 
-    # asset: h1_2 meshes + the h12 wrist-mount adapter mesh only (gripper meshes
+    # asset: h1_2 meshes, the inline collision hulls + the h12 wrist-mount adapter mesh only (gripper meshes
     # live in the gripper models now).
     asset = ET.SubElement(mj, "asset")
     src_asset = src_root.find("asset")
     keep_meshes = set()
     for mesh in src_asset.findall("mesh"):
         f = mesh.get("file", "")
-        if f.startswith("h1_2/") or mesh.get("name") == "h12_mount":
+        if f.startswith("h1_2/") or mesh.get("vertex") or mesh.get("name") == "h12_mount":
             asset.append(copy.deepcopy(mesh))
             keep_meshes.add(mesh.get("name"))
     rewrite_mesh_files(asset, ROBOT_MESH_PREFIX)
