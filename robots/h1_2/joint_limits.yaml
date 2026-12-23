@@ -17,7 +17,9 @@ robot: h1_2
 date_measured: '2026-12-15'
 method: 'Every body motor off (golem_sys_id h12_zero_motors, motor_mode 0), robot on its gantry, each
   joint pushed by hand to both hard stops; /lowstate at 500 Hz. measured_stop is the extreme over the
-  runs listed in source (whole-body runs joint_limits_test and joint_limits_test_2; ankles also ankle_limits_test).
+  runs listed in source (whole-body runs joint_limits_test and joint_limits_test_2; ankles also ankle_limits_test),
+  except the wrist yaws: theirs is the farthest angle held for 0.1 s (51 samples), as their ends were hit at 2 to 5 rad/s
+  and touched for milliseconds, 5 to 26 mrad farther out.
   Bags: GOLEM main, core_ws/src/golem_sys_id/bags/ (PRs #99-#101).'
 uncertainty_meaning: 'rad. 0.015: the stop was held >= 0.1 s and reached within 0.02 rad in at least two
   runs. 0.03: touched briefly or reached in one run only. A hand-pushed stop is at most this far INSIDE
@@ -168,8 +170,8 @@ joints:
     slot: 19
     estop_offset: 0.017453
     target_clip_offset: 0.034907
-    lower: {stop: -1.228, uncertainty: 0.03, source: joint_limits_test}
-    upper: {stop: 1.2299, uncertainty: 0.03, source: joint_limits_test_2}
+    lower: {stop: -1.2227, uncertainty: 0.03, source: joint_limits_test}
+    upper: {stop: 1.2188, uncertainty: 0.03, source: joint_limits_test_2}
   right_shoulder_pitch_joint:
     slot: 20
     estop_offset: 0.017453
@@ -210,5 +212,5 @@ joints:
     slot: 26
     estop_offset: 0.017453
     target_clip_offset: 0.034907
-    lower: {stop: -1.2152, uncertainty: 0.015, source: joint_limits_test_2}
-    upper: {stop: 1.2773, uncertainty: 0.03, source: joint_limits_test}
+    lower: {stop: -1.2086, uncertainty: 0.015, source: joint_limits_test_2}
+    upper: {stop: 1.2512, uncertainty: 0.03, source: joint_limits_test}

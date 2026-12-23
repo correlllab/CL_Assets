@@ -595,7 +595,7 @@
     <parent link="left_wrist_pitch_link"/>
     <child link="left_wrist_yaw_link"/>
     <axis xyz="0 0 1"/>
-    <limit lower="-1.228" upper="1.2299" effort="19" velocity="31.4"/>
+    <limit lower="-1.2227" upper="1.2188" effort="19" velocity="31.4"/>
   </joint>
 
   <!-- Center of the Magpie finger pads projected onto the handless wrist. -->
@@ -828,7 +828,7 @@
     <parent link="right_wrist_pitch_link"/>
     <child link="right_wrist_yaw_link"/>
     <axis xyz="0 0 1"/>
-    <limit lower="-1.2152" upper="1.2773" effort="19" velocity="31.4"/>
+    <limit lower="-1.2086" upper="1.2512" effort="19" velocity="31.4"/>
   </joint>
 
   <!-- Center of the Magpie finger pads projected onto the handless wrist. -->
